@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>嘉豪训练系统</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">⌨️</span>
+                <h1>嘉豪训练系统</h1>
+            </div>
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="stat-label">速度</span>
+                    <span class="stat-value" id="wpm">0</span>
+                    <span class="stat-unit">WPM</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">准确率</span>
+                    <span class="stat-value" id="accuracy">100</span>
+                    <span class="stat-unit">%</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">时间</span>
+                    <span class="stat-value" id="time">00</span>
+                    <span class="stat-unit">秒</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="difficulty-selector">
+                <button class="diff-btn active" data-difficulty="easy">简单</button>
+                <button class="diff-btn" data-difficulty="medium">中等</button>
+                <button class="diff-btn" data-difficulty="hard">困难</button>
+            </div>
+
+            <div class="text-display" id="textDisplay">
+                <span class="char">准备开始...</span>
+            </div>
+
+            <div class="input-area">
+                <textarea 
+                    id="typingInput" 
+                    placeholder="点击这里开始输入..."
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                ></textarea>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-primary" id="startBtn">开始练习</button>
+                <button class="btn btn-secondary" id="resetBtn">重置</button>
+                <button class="btn btn-secondary" id="newTextBtn">换一段文字</button>
+            </div>
+
+            <div class="audio-controls">
+                <button class="audio-btn" id="playMusicBtn" title="播放音乐">
+                    <span class="audio-icon">🔊</span>
+                </button>
+                <button class="audio-btn" id="pauseMusicBtn" title="暂停音乐">
+                    <span class="audio-icon">🔇</span>
+                </button>
+                <input type="range" id="volumeSlider" min="0" max="100" value="50" class="volume-slider">
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </main>
+
+        <div class="results-modal" id="resultsModal">
+            <div class="modal-content">
+                <h2>恭喜你fvv</h2>
+                <div class="results-grid">
+                    <div class="result-item">
+                        <div class="result-value" id="finalWpm">0</div>
+                        <div class="result-label">每分钟字数</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value" id="finalAccuracy">0</div>
+                        <div class="result-label">准确率</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value" id="finalTime">0</div>
+                        <div class="result-label">用时(秒)</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value" id="finalErrors">0</div>
+                        <div class="result-label">错误数</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="playAgainBtn">再来一次</button>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>by:YueYeMaster</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
